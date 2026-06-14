@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #070b0d;
+  --surface: #0d1315;
+  --surface-2: #111a1c;
+  --line: rgba(255, 255, 255, 0.08);
+  --muted: #849092;
+  --foreground: #f4f7f6;
+  --accent: #8ef2c8;
+  --accent-strong: #5de0aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 82% -5%, rgba(60, 182, 140, 0.13), transparent 32rem),
+    radial-gradient(circle at 20% 110%, rgba(48, 111, 111, 0.1), transparent 28rem),
+    var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(142, 242, 200, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, rgba(17, 26, 28, 0.93), rgba(10, 15, 17, 0.93));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #f5fffb, #8ef2c8);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
